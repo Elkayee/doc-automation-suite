@@ -3,6 +3,18 @@
 Cập nhật: 2026-10-13. Phạm vi trong [PLAN.md](PLAN.md). Kết quả build/acceptance Windows bên dưới
 được ghi nhận cục bộ; giới hạn kiểm tra và lịch sử publication được tách riêng.
 
+## ELK-74 — CLI cho agents trên Home33 (2026-12-03)
+
+- [x] Hướng dẫn CLI dùng source `D:/doc-automation-suite` và venv hiện có; giữ dữ liệu workspace
+      riêng.
+- [x] `doctor` thấy LibreOffice/Pandoc; `list-templates` thấy 6 mẫu.
+- [x] `--final` thiếu metadata/nội dung trả exit 1, không tạo file đích.
+- [x] Workspace giả lập xuất DOCX 30.288 byte, PDF 138.789 byte/3 trang; exit 0, warnings rỗng,
+      fields updated.
+- [x] Đọc lại DOCX/PDF khớp Unicode, bảng và mã ELK-74; màu chữ DOCX khai báo `000000`.
+- Bằng chứng tại `E:/AppData_Caches/Temp/elk74-doc-cli-rbu_97ie/`. Chỉ kiểm source CLI/nội dung;
+  không thay core hay kết luận GUI/EXE và không nghiệm thu thể thức nghiệp vụ.
+
 ## Trạng thái delivery (2026-10-13)
 
 GitHub `main` hiện ở `f13810fa5ca2d01154a910acef251c81d85621f2`; remote chỉ có nhánh `main`. PR #367

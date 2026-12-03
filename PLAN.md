@@ -3,6 +3,14 @@
 Cập nhật: 2026-10-13. Người dùng đã yêu cầu triển khai toàn bộ hướng nghiên cứu và cập nhật PLAN.md,
 TASK.md, AGENTS.md theo tiến độ.
 
+## ELK-74 — CLI cho agents trên Home33 (2026-12-03)
+
+Dùng CLI source hiện có để tạo workspace và xuất văn bản. Hướng dẫn trong
+[README](README.md#agents-trên-home33) ghi rõ Python, nơi lưu dữ liệu, JSON, metadata và điều kiện
+bản nộp. Nghiệm thu bằng workspace giả lập riêng: thiếu dữ liệu phải bị chặn; bản đầy đủ phải xuất
+DOCX/PDF và đọc lại được nội dung. Đã đạt kiểm tra source CLI; không thay core/renderer/mẫu hoặc
+trạng thái nghiệm thu GUI/EXE cũ.
+
 ## Trạng thái delivery (2026-10-13)
 
 GitHub `main` hiện ở `f13810fa5ca2d01154a910acef251c81d85621f2`; remote chỉ có nhánh `main`. PR #367

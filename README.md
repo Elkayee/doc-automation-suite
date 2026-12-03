@@ -73,6 +73,37 @@ chấp nhận citation chưa được xử lý. `--metadata metadata.json` bổ 
 ghi đè config nguồn. Output mặc định của CLI ở `build/`; GUI giữ file theo tên dự án tại gốc
 workspace. Mỗi lần xuất có file `.export.json` ghi trạng thái, warnings và hashes.
 
+### Agents trên Home33
+
+Dùng CLI có sẵn trong source `D:/doc-automation-suite` với Python của chính dự án:
+
+```powershell
+Set-Location D:/doc-automation-suite
+$docPython = "D:/doc-automation-suite/.venv/Scripts/python.exe"
+$env:DOC_SUITE_DATA_DIR = "$env:LOCALAPPDATA/DocAutomationSuite"
+& $docPython -B -m src.cli doctor
+& $docPython -B -m src.cli list-templates
+& $docPython -B -m src.cli create bao_cao_agent --template bao_cao_cong_so
+& $docPython -B -m src.cli compile "$env:DOC_SUITE_DATA_DIR/workspaces/bao_cao_agent" --draft --format docx --format pdf --json
+```
+
+`create` nhận tên workspace, không nhận đường dẫn; tên đã tồn tại bị từ chối. `DOC_SUITE_DATA_DIR`
+chọn nơi chứa `workspaces/`; nếu không đặt, bản source dùng thư mục repo. `compile` nhận đường dẫn
+workspace. Điền nội dung trong `chapters/` và metadata đã xác nhận trước khi dùng `--final`. Có thể
+truyền metadata JSON bằng `--metadata FILE.json` mà không sửa config nguồn.
+
+`--json` là tùy chọn của `compile`; `doctor` và `batch` tự in JSON, `list-templates` là văn bản.
+Agent kiểm tra cả exit code và `success`, sau đó đọc `warnings`, `field_status` và đường dẫn
+`compiled_docx`/`compiled_pdf`. Thiếu metadata/nội dung bắt buộc làm `--final` thất bại. Sau xuất,
+đọc lại DOCX/PDF để đối chiếu Unicode, bảng và nội dung; file tồn tại chưa đủ để nghiệm thu.
+`--final` kiểm nội dung/renderer theo ứng dụng, không thay việc duyệt thể thức hay nghiệp vụ.
+
+Nghiệm thu ELK-74 ngày 03/12/2026 trên Home33: source CLI 0.2.2 thấy 6 mẫu, LibreOffice và Pandoc.
+Một workspace công sở giả lập xuất DOCX 30.288 byte và PDF 138.789 byte, 3 trang; `success=true`,
+`warnings=[]`, `field_status="updated"`. Đọc lại hai file khớp mã ELK-74, tiếng Việt và bảng; màu
+chữ DOCX khai báo là `000000`. Bản thiếu dữ liệu bị chặn với exit 1 và không tạo file đích. Phạm vi
+lần này là source CLI và nội dung file, chưa nghiệm thu lại GUI/EXE đóng gói hoặc bố cục bằng mắt.
+
 Manifest `batch.json`: đường dẫn tính từ vị trí manifest và phải nằm trong thư mục đó. Với file
 CSV/XLSX, quy tắc phạm vi giống nhau:
 
