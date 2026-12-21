@@ -44,11 +44,8 @@ input check remains NOT_EVALUATED.
 
 ## Delivery and checks
 
-- Follow the user's global task-routing assessment and Control review. Reassess old decisions with
-  the installed four-tier policy: Easy/Medium- use AGY Flash, Medium+ uses AGY Sonnet; explicit
-  quota has one Luna/max fallback. Hard work is handled directly by Codex; no Dely Run or AGY
-  dispatch. Review remains Codex Control's responsibility. Task preflight carries both the
-  assessment file and spec file; hashes must match.
+- Implement directly in T3/Codex within the approved scope. Use native subagents for independent work when useful.
+- Review actual changes and verification results before reporting completion.
 - Keep mutations scoped to the approved work. Preserve unrelated dirty files.
 - Use focused regression tests that reject a present-but-wrong implementation, then run the full
   suite in an isolated copy because legacy tests use fixed temporary folders. Inspect a real GUI and
